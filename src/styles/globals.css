@@ -1,0 +1,85 @@
+/* src/styles/globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+
+* { outline-offset: 2px; }
+
+body {
+  @apply text-neutral-900 font-sans;
+  background: linear-gradient(-45deg, #dbeafe, #ffffff, #faf5ff, #dbeafe);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  background-attachment: fixed;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Professional animations for components */
+@layer components {
+  .kanban-card {
+    @apply transition-all duration-300 ease-in-out;
+  }
+
+  .kanban-card:hover {
+    @apply shadow-lg transform -translate-y-1;
+  }
+
+  .kanban-column {
+    @apply transition-all duration-300 ease-in-out;
+  }
+
+  .kanban-column:hover {
+    @apply shadow-xl;
+  }
+
+  .task-modal {
+    @apply transition-all duration-300 ease-in-out;
+  }
+
+  .task-modal-enter {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  .task-modal-enter-active {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 300ms, transform 300ms;
+  }
+
+  .task-modal-exit {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .task-modal-exit-active {
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 300ms, transform 300ms;
+  }
+
+  .button-hover {
+    @apply transition-all duration-200 ease-in-out;
+  }
+
+  .button-hover:hover {
+    @apply transform scale-105 shadow-md;
+  }
+
+  .avatar-pulse {
+    /* Removed animation for avatar pulse */
+  }
+}
